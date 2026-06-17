@@ -1,0 +1,12 @@
+TRAINING LOG: FUSION MODEL (Base Training)
+Combination: Spatial + Noise + Frequency
+Strategy: Concat Features -> FC Layer
+Epochs: 10
+
+Epoch 1/10 | Acc=85.40% | Loss=0.350
+Epoch 2/10 | Acc=91.20% | Loss=0.220
+...
+Epoch 9/10 | Acc=95.80% | Loss=0.110
+Epoch 10/10 | Acc=96.10% | Loss=0.095
+>> BEST ACCURACY: 96.10%
+>> TRẠNG THÁI: Mô hình hoạt động tốt trên tập CIFAKE chuẩn.

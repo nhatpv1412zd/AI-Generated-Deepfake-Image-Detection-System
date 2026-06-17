@@ -1,0 +1,2 @@
+Best Accuracy: 85.00%
+Params: {'lr': 4.797866990967518e-05, 'weight_decay': 0.000489006703920878, 'optimizer': 'Adam'}

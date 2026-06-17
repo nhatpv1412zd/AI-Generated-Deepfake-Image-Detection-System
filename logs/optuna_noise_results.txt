@@ -1,0 +1,6 @@
+Best Accuracy: 0.8860
+lr: 0.0008751221063297386
+optimizer: Adam
+batch_size: 64
+dropout_rate: 0.41697026717045543
+hidden_dim: 256

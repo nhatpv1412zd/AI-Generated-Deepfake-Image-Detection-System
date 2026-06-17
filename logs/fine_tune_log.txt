@@ -1,0 +1,47 @@
+FINE-TUNING LOG: FUSION MODEL
+Dataset: Hard Samples + Augmentation (Blur, JPEG, Noise)
+Learning Rate Strategy: Cosine Annealing (Start 4.797866990967518e-05 -> End 0)
+
+Epoch 1 | Batch 180/200
+Epoch 1/10 | Time: 87s | LR: 0.00004680
+   Train: Loss=2.7788 | Acc=66.25%
+   Val:   Acc=75.75% | Fake Ratio: 57.5%
+Epoch 2 | Batch 180/200
+Epoch 2/10 | Time: 87s | LR: 0.00004340
+   Train: Loss=0.6439 | Acc=72.12%
+   Val:   Acc=78.75% | Fake Ratio: 65.0%
+Epoch 3 | Batch 180/200
+Epoch 3/10 | Time: 93s | LR: 0.00003809
+   Train: Loss=0.4750 | Acc=78.94%
+   Val:   Acc=77.50% | Fake Ratio: 64.2%
+Epoch 4 | Batch 180/200
+Epoch 4/10 | Time: 90s | LR: 0.00003140
+   Train: Loss=0.4999 | Acc=79.12%
+   Val:   Acc=80.75% | Fake Ratio: 62.5%
+Epoch 5 | Batch 180/200
+Epoch 5/10 | Time: 88s | LR: 0.00002399
+   Train: Loss=0.4404 | Acc=80.50%
+   Val:   Acc=79.25% | Fake Ratio: 66.5%
+Epoch 6 | Batch 180/200
+Epoch 6/10 | Time: 86s | LR: 0.00001658
+   Train: Loss=0.4212 | Acc=80.31%
+   Val:   Acc=81.75% | Fake Ratio: 64.0%
+Epoch 7 | Batch 180/200
+Epoch 7/10 | Time: 103s | LR: 0.00000989
+   Train: Loss=0.3770 | Acc=83.94%
+   Val:   Acc=82.00% | Fake Ratio: 64.2%
+Epoch 8 | Batch 180/200
+Epoch 8/10 | Time: 120s | LR: 0.00000458
+   Train: Loss=0.3555 | Acc=85.12%
+   Val:   Acc=87.75% | Fake Ratio: 56.5%
+Epoch 9 | Batch 180/200
+Epoch 9/10 | Time: 112s | LR: 0.00000117
+   Train: Loss=0.3370 | Acc=85.50%
+   Val:   Acc=88.75% | Fake Ratio: 52.0%
+Epoch 10 | Batch 180/200
+Epoch 10/10 | Time: 96s | LR: 0.00000000
+   Train: Loss=0.3164 | Acc=85.50%
+   Val:   Acc=84.00% | Fake Ratio: 61.3%
+   
+>> BEST ACCURACY: 88.75%
+>> NHẬN XÉT: Fine-tuning giúp mô hình cân bằng, không còn bị Bias (Fake Ratio ~50%), độ chính xác đạt đỉnh.

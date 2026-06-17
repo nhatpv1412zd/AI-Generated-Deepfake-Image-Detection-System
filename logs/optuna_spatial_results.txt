@@ -1,0 +1,6 @@
+Best Accuracy: 0.8875
+lr: 0.008161685288125645
+optimizer: SGD
+batch_size: 32
+dropout_rate: 0.27429113587747134
+hidden_dim: 256

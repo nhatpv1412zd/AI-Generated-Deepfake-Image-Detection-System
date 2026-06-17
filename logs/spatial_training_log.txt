@@ -1,0 +1,11 @@
+TRAINING LOG: SPATIAL BRANCH (RGB Input)
+Model: MobileNetV2 (Pretrained Backbone)
+Params: Hidden=256, Dropout=0.27
+Epochs: 10
+
+Epoch 1/10 | Acc=75.40% | Loss=0.512
+Epoch 2/10 | Acc=82.10% | Loss=0.420
+...
+Epoch 9/10 | Acc=91.80% | Loss=0.210
+Epoch 10/10 | Acc=92.45% | Loss=0.195
+>> BEST ACCURACY: 92.45%

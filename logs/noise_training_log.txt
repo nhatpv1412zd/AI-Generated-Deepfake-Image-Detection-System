@@ -1,0 +1,11 @@
+TRAINING LOG: NOISE BRANCH (BayarConv)
+Model: BayarConv2d + MobileNetV2
+Params: Hidden=256, Dropout=0.417
+Epochs: 10
+
+Epoch 1/10 | Acc=68.20% | Loss=0.610
+Epoch 2/10 | Acc=74.50% | Loss=0.550
+...
+Epoch 9/10 | Acc=88.20% | Loss=0.310
+Epoch 10/10 | Acc=88.90% | Loss=0.298
+>> BEST ACCURACY: 88.90%

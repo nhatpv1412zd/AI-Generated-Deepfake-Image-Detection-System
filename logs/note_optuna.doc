@@ -1,0 +1,34 @@
+Câu hỏi của bạn rất sâu sắc! Nó chạm đúng vào vấn đề cốt lõi của thực nghiệm Deep Learning: "Sự tương quan" (Correlation).
+Tại sao giảm ảnh xuống 128x128 để tìm tham số (Tune), rồi lại dùng tham số đó chạy trên 224x224 vẫn hiệu quả?
+ Dưới đây là 3 lý do khoa học và thực tế:
+ 1. Nguyên lý "Xếp hạng tương đối" (Relative Ranking)
+
+    Mục tiêu của Optuna không phải là tìm ra độ chính xác tuyệt đối cao nhất (ví dụ 99.9%),
+    mà là tìm ra "Bộ tham số nào thắng bộ tham số nào".Ví dụ:Nếu ở kích thước 128x128, Learning Rate 0.001 cho kết quả tốt hơn 0.1.
+    Thì khi tăng lên 224x224, Learning Rate 0.001 gần như chắc chắn vẫn sẽ tốt hơn 0.1.
+    Kết luận: Xu hướng (Trend) của các siêu tham số thường bền vững qua các kích thước ảnh khác nhau. 
+    Chúng ta chỉ cần tìm ra "người chiến thắng", sau đó đưa "người chiến thắng" đó vào môi trường tốt hơn (ảnh to hơn)
+    để phát huy tối đa sức mạnh.
+    
+2. Đặc điểm của CNN (Mạng tích chập)
+
+    Mạng CNN (như MobileNetV2) hoạt động bằng cách nhận diện các đặc trưng (features) như cạnh, góc, vân bề mặt, bố cục...
+    Với bài toán AI vs Human: Các dấu hiệu AI (như da bóng nhựa, ngón tay lỗi, nền mờ ảo bất thường) thường là các đặc trưng vĩ mô
+    . Dù bạn thu nhỏ ảnh xuống 128px, các dấu hiệu này vẫn còn đó, chỉ là mờ hơn chút thôi.Miễn là Model nhìn thấy được các dấu hiệu đó để học, 
+    thì việc tìm tham số tối ưu (Optimizer, Dropout...) vẫn diễn ra chính xác.
+
+3. Toán học: Adaptive Pooling (Vũ khí bí mật trong code của bạn)
+
+    Trong code model của bạn có dòng này:Pythonself.avgpool = nn.AdaptiveAvgPool2d((1, 1))
+    Đây là lý do kỹ thuật quan trọng nhất!Nếu không có dòng này: Khi đổi kích thước ảnh, số lượng neuron đầu ra thay đổi
+    -> Lỗi kích thước ma trận (Matrix mismatch).Có dòng này: Dù đầu vào là 128x128, 224x224 hay 1000x1000, 
+    nó đều bị nén lại thành 1 vector duy nhất (kích thước 1280).Hệ quả: Lớp phân loại (Classifier) phía sau không hề biết ảnh đầu vào to hay nhỏ,
+    nó chỉ nhận vector đặc trưng. Do đó, cấu trúc mạng hoàn toàn tương thích.
+    📉 Đánh đổi: Tốc độ vs Chi tiết128x128: Diện tích ảnh là $16,384$ pixels.224x224: Diện tích ảnh là $50,176$ pixels.
+    Tính toán: $50k / 16k \approx 3.06$.👉 Chạy ở 128px nhanh hơn gấp 3 lần.
+    Thay vì đợi 3 tiếng để Optuna thử 20 trường hợp ở 224px, 
+    bạn chỉ mất 1 tiếng ở 128px mà vẫn tìm được bộ tham số (Learning Rate, Dropout) chính xác tới 90-95% so với việc chạy full.
+    ⚠️ Khi nào KHÔNG nên giảm xuống 128?Bạn chỉ không được giảm ảnh khi bài toán yêu cầu chi tiết cực nhỏ, 
+    ví dụ:Phát hiện khối u kích thước mm trong ảnh X-quang phổi.Đọc chữ nhỏ trong văn bản (OCR).
+    Còn với bài toán phân loại ảnh tổng quát (như AI vs Human), 
+    việc giảm xuống 128 để Tuning là chiến thuật chuẩn của các kỹ sư AI chuyên nghiệp.
